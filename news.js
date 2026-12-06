@@ -1,0 +1,51 @@
+// Shared development news, newest first.
+const developmentNews = [
+  ["December 6, 2026", "The HEEWING F-01 Little Ripper joins the FPV Horizons fleet, bringing the total to fourteen aircraft. The compact flying wing features a custom eagle-and-flame design and realistic white foam finish. Today’s development priorities include refining NAV LOITER and Return to Home behavior, implementing ANGLE mode, expanding adjustable wind settings and continuing menu and interface polish. Testing and refinement continue ahead of the planned free playable demo."],
+  ["December 5, 2026", "Long Range Wilderness replaces Red Rock Canyon as our fourth environment, offering 400 square miles of mountains, forests, valleys, lakes, rivers and a waterfall. The TBS Chupito joins the fleet, bringing the total to thirteen aircraft. GPS-assisted flight modes are undergoing testing, and improvements to the OSD speed display and third-person aircraft stability have passed in-game testing. A unified aircraft and map selection interface is now in development ahead of the planned free playable demo."],
+  ["December 4, 2026", "The ZOHD Alpha Strike MKIII joins the FPV Horizons fleet, bringing the total to twelve aircraft. The enhanced hand-launch system has been implemented and tested, including aircraft pickup, walking, throttle control and running launches. A new gameplay showcase is available on YouTube. Environmental polishing and testing continue ahead of the planned free playable demo."],
+  ["December 3, 2026 — Evening Update", "JJF Studios has developed JJF Terrain Studio, our own terrain texturing technology designed to reduce repetitive patterns, texture stretching and unnatural ground surfaces. Mountain Valley, Five Islands and Woodland FPV Park have received significant visual improvements and successfully passed gameplay testing. Our first successful two-computer multiplayer flight test has been completed, with additional networking refinements implemented and further testing planned. All eleven aircraft have received flight physics improvements, including more realistic power-off gliding, acceleration during dives and refined VTOL takeoff and landing behavior. Development continues on an enhanced hand-launch system and the upcoming free playable demo. New gameplay footage is planned."],
+  ["December 3, 2026", "Red Rock Canyon, our fourth environment, is now in development and undergoing in-game flight testing. Its 10-by-10-mile terrain foundation features branching canyons, layered cliffs and a plateau launch area. The revised fixed-wing hand-launch system introduces a natural overhead pickup and release, improved camera tracking and pilot-controlled retrieval after landing. GPS is ready at startup. Mountain Valley has received further lighting and fog refinements, and collision issues have been addressed. The OMPHobby ZMO Z3 joins our eleven-aircraft fleet, alongside improved VTOL handling for the Flywing X-Wing. A free demo is targeted for release before Christmas."],
+  [
+    "December 2, 2026",
+    "Mountain Valley has received expanded forest coverage, refined lighting and cloud improvements. Updated gameplay screenshots showcase our three current environments: Five Islands, Mountain Valley and Woodland FPV Park. Three additional environments are planned. Alpine Wilderness has been retired from the current map lineup."
+  ],
+  [
+    "December 1, 2026",
+    "The new FPV On-Screen Display has been successfully implemented and tested in both the Unity Editor and the standalone Windows build. The official OSD gameplay showcase is now available on YouTube. Development now continues with a realistic fixed-wing hand-launch system, alongside ongoing environmental improvements and performance optimization."
+  ],
+  [
+    "November 30, 2026",
+    "The ZOHD Dart 250G, ZOHD Dart XL Extreme and Talon GT bring our showcased fleet to ten aircraft. Work is also underway on Woodland FPV Park, a new woodland flying environment, with improvements to ground textures and vegetation. Aircraft visuals and flight characteristics continue to be refined."
+  ]
+];
+(() => {
+  const root = document.getElementById('news-entries');
+  if (!root) return;
+  const makeEntry = ([date, body]) => {
+    const article = document.createElement('article');
+    article.className = 'news-entry';
+    const heading = document.createElement('h3');
+    heading.textContent = date;
+    const paragraph = document.createElement('p');
+    paragraph.textContent = body;
+    article.append(heading, paragraph);
+    return article;
+  };
+  // Limit the homepage only; other news pages retain their full history.
+  if (!root.closest('#news') || !document.getElementById('home')) {
+    root.replaceChildren(...developmentNews.map(makeEntry));
+    return;
+  }
+  root.replaceChildren(...developmentNews.slice(0, 2).map(makeEntry));
+  if (developmentNews.length > 2) {
+    const archive = document.createElement('details');
+    archive.className = 'news-archive';
+    const summary = document.createElement('summary');
+    summary.textContent = 'View Past News';
+    const entries = document.createElement('div');
+    entries.className = 'news-archive-entries';
+    entries.append(...developmentNews.slice(2).map(makeEntry));
+    archive.append(summary, entries);
+    root.append(archive);
+  }
+})();
