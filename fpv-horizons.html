@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="FPV Horizons, a fixed-wing FPV simulator in development by JJF Studios."><title>JJF Studios | FPV Horizons</title>
+<meta property="og:title" content="FPV Horizons | FPV Simulator | JJF Studios">
+<meta property="og:description" content="An independent fixed-wing FPV simulator in development for Windows PC by JJF Studios.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JJF Studios">
+<meta property="og:image" content="https://desktop-usenr7l.tail9b6f24.ts.net:8443/images/social-homepage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FPV Horizons website homepage with gameplay banner and development news">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FPV Horizons | FPV Simulator | JJF Studios">
+<meta name="twitter:description" content="An independent fixed-wing FPV simulator in development for Windows PC by JJF Studios.">
+<meta name="twitter:image" content="https://desktop-usenr7l.tail9b6f24.ts.net:8443/images/social-homepage.jpg">
+<link rel="stylesheet" href="style.css"><style>
+/* Homepage section hierarchy: primary labels above supporting headlines. */
+main > section:not(.hero) > .eyebrow { font-size: clamp(18px, 1.9vw, 21px); line-height: 1.2; letter-spacing: 1.2px; margin: 0 0 8px; }
+main > section:not(.hero) > h2 { font-size: clamp(14px, 1.5vw, 16px); line-height: 1.3; letter-spacing: 0; margin: 0 0 8px; }
+
+/* Mobile homepage only: keep gameplay unobstructed. */
+.hero-media { display: none; }
+@media (max-width: 800px) {
+  header { padding: 10px 4%; gap: 8px; }
+  header nav { width: 100%; gap: 6px 14px; font-size: 12px; }
+  main > .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 0; background: #10171b; }
+  .hero-media { display: block; position: relative; }
+  .hero-media img { display: block; width: 100%; height: auto; }
+  .hero-media .photo-label { position: absolute; bottom: 6px; right: 4%; font-size: 8px; letter-spacing: 1px; }
+  .hero > .photo-label { display: none; }
+  .hero .hero-copy { padding: 16px 4% 20px; max-width: none; }
+  .hero h1 { font-size: clamp(28px, 7vw, 42px); }
+  .hero h1 br { display: none; }
+  .hero h1 br::after { content: none; }
+  .hero .lead { margin: 8px 0; }
+  .hero .button { margin-top: 10px; padding: 8px 12px; }
+  .hero .secondary { margin-top: 10px; }
+}
+
+#aircraft .fleet img, #worlds .tiles img { cursor: zoom-in; }
+#aircraft .fleet img:focus-visible, #worlds .tiles img:focus-visible { outline: 2px solid #69e2dc; outline-offset: -3px; }
+#aircraft-lightbox { border: 0; padding: 0; background: transparent; color: white; max-width: 96vw; max-height: 96vh; overflow: visible; }
+#aircraft-lightbox::backdrop { background: rgba(0,0,0,.90); }
+#aircraft-lightbox img { display: block; width: auto; height: auto; max-width: 92vw; max-height: 82vh; max-height: 82dvh; object-fit: contain; cursor: zoom-out; }
+#aircraft-lightbox p { text-align: center; margin: 8px 0 0; font-size: 14px; }
+#aircraft-lightbox button { position: absolute; right: 8px; top: 8px; border: 1px solid #aaa; border-radius: 50%; width: 36px; height: 36px; background: #10171b; color: white; font: 26px/1 sans-serif; cursor: pointer; }
+
+/* Uniform aircraft thumbnail frames, independent of source image dimensions. */
+#aircraft .fleet figure > img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+#aircraft-lightbox img {
+  width: min(900px, 86vw, 128vh) !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+#aircraft-lightbox .gallery-arrow { top: 45%; transform: translateY(-50%); z-index: 2; background: #10171bd9; }
+#aircraft-lightbox .gallery-prev { left: 8px; right: auto; }
+#aircraft-lightbox .gallery-next { right: 8px; }
+#aircraft-lightbox button { z-index: 2; }
+
+/* Align homepage banner with the Experience grid and development sections. */
+main > section.hero { width: 92%; max-width: 1040px; margin-inline: auto; }
+
+/* Keep banner copy to the left of the aircraft; preserve the gameplay label. */
+@media (min-width: 801px) {
+  main > section.hero { padding-left: 18px; padding-right: 18px; }
+  main > section.hero .hero-copy { width: 48%; max-width: 480px; }
+}
+main > section.hero .hero-copy > p:not(.eyebrow),
+main > section.hero .hero-copy > .secondary {
+  color: #fff;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 4px #000;
+}
+
+/* Final homepage title and contact alignment. */
+main > section.hero h1 { word-spacing: .12em; }
+main > section#contact { text-align: center; }
+#contact .intro { max-width: none; margin: 6px auto; }
+#contact a { color: #7ee0c9; overflow-wrap: anywhere; }
+#contact a:hover { text-decoration: underline; }
+main > section:not(.hero) { padding-top: 28px; padding-bottom: 28px; } @media(max-width:500px){main > section:not(.hero){padding-top:24px;padding-bottom:24px;}}
+
+/* Shared homepage typography hierarchy. */
+main > section:not(.hero) > .eyebrow, main .detail-head .eyebrow {font-size:clamp(18px,1.9vw,21px);line-height:1.2;letter-spacing:1.2px;margin:0 0 8px;font-weight:750;}
+main > section:not(.hero) > h2, main .detail-head h2 {font-size:clamp(14px,1.5vw,16px);line-height:1.3;letter-spacing:0;margin:0 0 8px;}
+#news .news-entry h3 {font-size:18px;font-weight:750;line-height:1.3;margin:0 0 6px;color:#f2f5f5;}
+#news .news-entry p {font-size:13px;font-weight:400;color:#c4ced1;margin:0;max-width:760px;}
+#news .news-entry + .news-entry {margin-top:16px;}
+.news-archive {margin-top:18px;}
+.news-archive summary {cursor:pointer;color:#7ee0c9;font-weight:700;width:fit-content;padding:8px 0;}
+.news-archive summary:focus-visible {outline:2px solid #7ee0c9;outline-offset:3px;}
+.news-archive-entries {margin-top:12px;}
+</style><style>footer .footer-email:hover,footer .footer-email:focus-visible{color:#7ee0c9;text-decoration:underline}.feature-disclaimer{width:92%;max-width:1040px;margin:12px auto;font-size:12px;color:#b9c5c8}</style><style>
+/* Environments only: equal cards, full section width, matching aircraft thumbnails. */
+#worlds .tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; max-width:none; align-items:stretch; }
+#worlds .tiles > figure { min-width:0; margin:0; display:flex; flex-direction:column; }
+#worlds .tiles > figure > img, #worlds .map-placeholder { display:block !important; width:100% !important; height:auto !important; aspect-ratio:16 / 9 !important; max-height:none !important; object-fit:cover !important; object-position:center !important; box-sizing:border-box; }
+#worlds .map-placeholder { display:grid !important; place-items:center; background:#182329; color:#b9c5c8; font-size:13px; letter-spacing:1.5px; font-weight:700; }
+#worlds .tiles > figure > figcaption { flex:1; }
+#aircraft-lightbox.world-gallery img { aspect-ratio:auto !important; object-fit:contain !important; max-height:82vh !important; width:auto !important; max-width:92vw !important; }
+@media(max-width:700px){#worlds .tiles {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:420px){#worlds .tiles {grid-template-columns:1fr;}}
+</style></head><body>
+<header><a class="brand" href="index.html">JJF<span> STUDIOS</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="rc-crawler-unleashed.html">RC Crawler Unleashed</a><a href="fpv-horizons.html#simulator">Simulator</a><a href="features.html">Simulator Features</a><a href="fpv-horizons.html#worlds">Worlds</a><a href="fpv-horizons.html#aircraft">Aircraft</a><a href="development.html">Development</a><a href="contact.html">Contact</a></nav></header>
+<main id="home"><section class="hero"><div class="hero-media"><img src="images/hero.jpg" alt="Actual FPV Horizons gameplay in Mountain Valley"><span class="photo-label">ACTUAL GAMEPLAY · MOUNTAIN VALLEY</span></div><div class="hero-copy"><p class="eyebrow">JJF STUDIOS / IN DEVELOPMENT</p><h1>FPV HORIZONS</h1><p class="lead">The next generation of fixed-wing FPV simulation.</p><p>Explore expansive landscapes, fly with your RC transmitter and discover the freedom of flight.</p><a class="button" href="https://www.youtube.com/watch?v=zfCl7GVxyUA" target="_blank" rel="noopener">Watch gameplay ↗</a></div><span class="photo-label">ACTUAL GAMEPLAY · MOUNTAIN VALLEY</span></section>
+<section id="news"><p class="eyebrow">LATEST DEVELOPMENT NEWS</p><div id="news-entries"><article class="news-entry"><h3>December 11, 2026</h3><p>FPV Horizons has received a major development update, including an upgraded Unity engine, redesigned aircraft and environment selection menus, dedicated graphics and transmitter settings, customizable keyboard and mouse controls, and independent motor and environmental audio controls. Authentic RC motor recordings, improved power-off gliding, third-person camera tracking and crash behavior bring greater realism to flight. Analog and digital FPV reception are now implemented, with ground-pilot line-of-sight flying available in Five Islands and Long Range Wilderness. Sky rendering has been refined across all four existing environments, with additional terrain, forest and water improvements in Long Range Wilderness and Mountain Valley. Aircraft model and texture refinements continue across our fourteen-aircraft fleet. Our official fleet cinematic showcase is now available, alongside a new development update video being published. Work has also begun on Heartland, a fifth environment featuring 225 square miles of agricultural terrain, farm roads and a central grass airstrip. Its initial terrain foundation is complete; flight integration, scenery and testing remain ahead. Development and testing continue toward the planned free playable demo.</p></article><article class="news-entry"><h3>December 8, 2026</h3><p>FPV Horizons has received a major simulation update featuring digital FPV reception with progressive image degradation, signal loss and video recovery during GPS Return to Home. Battery consumption, low-voltage motor cutoff, power-off gliding, battery replacement and GPS home positioning have been refined. Adjustable wind strength, aircraft handling and water landing behavior have also received improvements. A new gameplay showcase demonstrates digital reception, GPS navigation and line-of-sight flying over Five Islands. Testing continues across all four environments, with transmitter setup, navigation modes and interface refinements among our priorities ahead of the planned free playable demo.</p></article><details class="news-archive"><summary>View Past News</summary><div class="news-archive-entries"><article class="news-entry"><h3>December 6, 2026</h3><p>The HEEWING F-01 Little Ripper joins the FPV Horizons fleet, bringing the total to fourteen aircraft. The compact flying wing features a custom eagle-and-flame design and realistic white foam finish. Today’s development priorities include refining NAV LOITER and Return to Home behavior, implementing ANGLE mode, expanding adjustable wind settings and continuing menu and interface polish. Testing and refinement continue ahead of the planned free playable demo.</p></article><article class="news-entry"><h3>December 5, 2026</h3><p>Long Range Wilderness replaces Red Rock Canyon as our fourth environment, offering 400 square miles of mountains, forests, valleys, lakes, rivers and a waterfall. The TBS Chupito joins the fleet, bringing the total to thirteen aircraft. GPS-assisted flight modes are undergoing testing, and improvements to the OSD speed display and third-person aircraft stability have passed in-game testing. A unified aircraft and map selection interface is now in development ahead of the planned free playable demo.</p></article><article class="news-entry"><h3>December 4, 2026</h3><p>The ZOHD Alpha Strike MKIII joins the FPV Horizons fleet, bringing the total to twelve aircraft. The enhanced hand-launch system has been implemented and tested, including aircraft pickup, walking, throttle control and running launches. A new gameplay showcase is available on YouTube. Environmental polishing and testing continue ahead of the planned free playable demo.</p></article><article class="news-entry"><h3>December 3, 2026 — Evening Update</h3><p>JJF Studios has developed JJF Terrain Studio, our own terrain texturing technology designed to reduce repetitive patterns, texture stretching and unnatural ground surfaces. Mountain Valley, Five Islands and Woodland FPV Park have received significant visual improvements and successfully passed gameplay testing. Our first successful two-computer multiplayer flight test has been completed, with additional networking refinements implemented and further testing planned. All eleven aircraft have received flight physics improvements, including more realistic power-off gliding, acceleration during dives and refined VTOL takeoff and landing behavior. Development continues on an enhanced hand-launch system and the upcoming free playable demo. New gameplay footage is planned.</p></article><article class="news-entry"><h3>December 3, 2026</h3><p>Red Rock Canyon, our fourth environment, is now in development and undergoing in-game flight testing. Its 10-by-10-mile terrain foundation features branching canyons, layered cliffs and a plateau launch area. The revised fixed-wing hand-launch system introduces a natural overhead pickup and release, improved camera tracking and pilot-controlled retrieval after landing. GPS is ready at startup. Mountain Valley has received further lighting and fog refinements, and collision issues have been addressed. The OMPHobby ZMO Z3 joins our eleven-aircraft fleet, alongside improved VTOL handling for the Flywing X-Wing. A free demo is targeted for release before Christmas.</p></article><article class="news-entry"><h3>December 2, 2026</h3><p>Mountain Valley has received expanded forest coverage, refined lighting and cloud improvements. Updated gameplay screenshots showcase our three current environments: Five Islands, Mountain Valley and Woodland FPV Park. Three additional environments are planned. Alpine Wilderness has been retired from the current map lineup.</p></article><article class="news-entry"><h3>December 1, 2026</h3><p>The new FPV On-Screen Display has been successfully implemented and tested in both the Unity Editor and the standalone Windows build. The official OSD gameplay showcase is now available on YouTube. Development now continues with a realistic fixed-wing hand-launch system, alongside ongoing environmental improvements and performance optimization.</p></article><article class="news-entry"><h3>November 30, 2026</h3><p>The ZOHD Dart 250G, ZOHD Dart XL Extreme and Talon GT bring our showcased fleet to ten aircraft. Work is also underway on Woodland FPV Park, a new woodland flying environment, with improvements to ground textures and vegetation. Aircraft visuals and flight characteristics continue to be refined.</p></article></div></details></div></section>
+<section id="simulator"><p class="eyebrow">THE EXPERIENCE</p><h2>Built for the love of flight.</h2><p class="intro">FPV Horizons is a Windows PC simulator focused on fixed-wing RC aircraft. Fly from the cockpit or watch your aircraft from third person, explore at your own pace and share the skies with other pilots.</p><div class="features"><article><h3>Real transmitter input</h3><p>Customizable controls and assignable switches. RadioMaster Pocket is supported, with compatibility for other modern USB-compatible RC transmitters in development.</p></article><article><h3>Fly together</h3><p>Single-player exploration and multiplayer hosting and joining in development. Multiplayer is intended for the full release; the planned demo is single-player only.</p></article><article><h3>Explore freely</h3><p>Four offline environments, volumetric clouds, aircraft collisions and a realistic fixed-wing hand-launch system in development.</p></article><article><h3>Vertical flight</h3><p>Dedicated VTOL hover and transition controls on the Flywing X-Wing, with transmitter-controlled horizontal FPV camera panning.</p></article></div><a class="button" href="features.html">Explore all simulator features →</a></section>
+<section id="worlds"><p class="eyebrow">ENVIRONMENTS</p><h2>Find your horizon.</h2><p class="intro">Four offline environments, including our newest landscape, Long Range Wilderness. Designed in-house by JJF Studios using original terrain design and environmental assets.</p><div class="tiles"><figure><img src="images/islands.jpg?v=20261202" alt="Ocean and island peaks in Five Islands" loading="lazy"><figcaption><h3>Five Islands</h3><p>Open ocean, rugged coastlines and island peaks.</p></figcaption></figure><figure><img src="images/valley.jpg?v=20261202" alt="Forested mountains and lake in Mountain Valley" loading="lazy"><figcaption><h3>Mountain Valley</h3><p>Expansive forested slopes, rocky shorelines, a scenic lake and open meadows.</p></figcaption></figure><figure><img src="images/woodland.webp?v=20261202" alt="Woodland FPV Park forest and flying field" loading="lazy"><figcaption><h3>Woodland FPV Park</h3><p>Dense woodland, rolling terrain and an open flying field with rustic barns for low-altitude exploration.</p></figcaption></figure><figure><img src="images/longrange.webp" data-extra="images/longrange-flight.webp" alt="Mountain landscapes in Long Range Wilderness" loading="lazy"><figcaption><h3>Long Range Wilderness</h3><p>400 square miles of rugged mountains, evergreen forests, valleys, lakes, rivers and a waterfall, designed for long-range FPV exploration.</p></figcaption></figure></div></section>
+<section id="aircraft"><p class="eyebrow">AIRCRAFT</p><h2>Different wings. Endless possibilities.</h2><p class="intro">A selection from our evolving development fleet. Models, materials and flight characteristics are subject to refinement.</p><div class="tiles fleet"><figure><img src="images/heewing-f01.webp" alt="HEEWING F-01 Little Ripper flying above Five Islands in FPV Horizons" loading="lazy"><figcaption><h3>HEEWING F-01 Little Ripper</h3><p>Compact high-speed FPV flying wing with custom eagle graphics.</p><span class="new-model">NEW MODEL</span></figcaption></figure><figure><img src="images/longrange-flight.webp" alt="TBS Chupito flying over Long Range Wilderness in FPV Horizons" loading="lazy"><figcaption><h3>TBS Chupito</h3><p>Compact fixed-wing FPV pusher.</p><span class="new-model">NEW MODEL</span></figcaption></figure><figure><img src="images/alphastrike.jpg" alt="ZOHD Alpha Strike MKIII flying above Five Islands in FPV Horizons" loading="lazy"><figcaption><h3>ZOHD Alpha Strike MKIII</h3><p>High-speed delta-wing pusher — up to 135 MPH in the simulator.</p><span class="new-model">NEW MODEL</span></figcaption></figure><figure><img src="images/zmo.webp" alt="OMPHobby ZMO Z3 flying low over Mountain Valley in FPV Horizons" loading="lazy"><figcaption><h3>OMPHobby ZMO Z3</h3><p>Three-motor tiltrotor VTOL — forward flight available; VTOL controls in development.</p><span class="new-model">NEW MODEL</span></figcaption></figure><figure><img src="images/night.jpg" alt="Flywing X-Wing gameplay screenshot" loading="lazy"><figcaption><h3>Flywing X-Wing</h3><p>Four-motor VTOL</p><span class="new-model">NEW MODEL</span></figcaption></figure><figure><img src="images/talongt.jpg" alt="Talon GT banking above woodland in FPV Horizons" loading="lazy"><figcaption><h3>Talon GT</h3><p>Fixed-wing pusher with V-tail</p><span class="new-model">NEW MODEL</span></figcaption></figure><figure><img src="images/dartxl.jpg" alt="ZOHD Dart XL Extreme banking between clouds above the ocean in FPV Horizons" loading="lazy"><figcaption><h3>ZOHD Dart XL Extreme</h3><p>Long-range FPV flying wing</p><span class="new-model">NEW MODEL</span></figcaption></figure><figure><img src="images/dart250g.jpg" alt="ZOHD Dart 250G banking over Mountain Valley in FPV Horizons" loading="lazy"><figcaption><h3>ZOHD Dart 250G</h3><p>Compact FPV flying wing</p><span class="new-model">NEW MODEL</span></figcaption></figure><figure><img src="images/nanodrak.jpg" alt="Nano Drak gameplay screenshot" loading="lazy"><figcaption><h3>Nano Drak</h3><p>Compact FPV flying wing</p></figcaption></figure><figure><img src="images/raven.jpg" alt="Blue Raven gameplay screenshot" loading="lazy"><figcaption><h3>Blue Raven</h3><p>Fixed-wing pusher configuration</p></figcaption></figure><figure><img src="images/talon.jpg?v=20261204" alt="ZOHD Talon 250G gameplay screenshot" loading="lazy"><figcaption><h3>ZOHD Talon 250G</h3><p>Rear-motor fixed wing</p></figcaption></figure><figure><img src="images/x8.jpg" alt="Skywalker X8 gameplay screenshot" loading="lazy"><figcaption><h3>Skywalker X8</h3><p>Large flying wing</p></figcaption></figure><figure><img src="images/dolphin.jpg" alt="ATOMRC Dolphin gameplay screenshot" loading="lazy"><figcaption><h3>ATOMRC Dolphin</h3><p>Fixed-wing pusher configuration</p></figcaption></figure><figure><img src="images/ranger.jpg?v=2" alt="HEEWING T1 Ranger gameplay screenshot" loading="lazy"><figcaption><h3>HEEWING T1 Ranger</h3><p>Twin-motor fixed wing</p></figcaption></figure></div></section>
+<section id="contact"><p class="eyebrow">CONTACT</p><p class="intro">For business and sponsorship inquiries, aircraft manufacturer partnerships, collaboration and general feedback, get in touch with JJF Studios.</p><p><a href="mailto:jjfstudios.contact@gmail.com">jjfstudios.contact@gmail.com</a></p></section><p class="site-disclaimer" style="width:92%;max-width:1040px;margin:12px auto;text-align:center;font-size:12px">Aircraft names identify the models represented. No manufacturer sponsorship or endorsement is implied. FPV Horizons is in active development; no public release date is announced.</p></main><footer><strong>JJF STUDIOS</strong><span>Independent simulator development · FPV Horizons · © 2026 <a class="footer-email" href="mailto:jjfstudios.contact@gmail.com" title="Email JJF Studios">JJF Studios</a>. All rights reserved.</span><a href="#home">Back to top ↑</a></footer><dialog id="aircraft-lightbox" aria-label="Enlarged gameplay photograph"><button type="button" aria-label="Close image">&times;</button><button type="button" class="gallery-arrow gallery-prev" aria-label="Previous picture">&#8249;</button><button type="button" class="gallery-arrow gallery-next" aria-label="Next picture">&#8250;</button><img alt=""><p aria-live="polite"></p></dialog>
+<script>
+(() => {
+ const dialog = document.getElementById('aircraft-lightbox');
+ const photo = dialog.querySelector('img');
+ const caption = dialog.querySelector('p');
+ const groups = ['#aircraft .fleet figure > img', '#worlds .tiles figure > img'].map(selector => Array.from(document.querySelectorAll(selector)));
+ let previousFocus, active = [], index = 0;
+ const galleryItems = group => group.flatMap(img => {
+   const item = {src: img.currentSrc || img.src, alt: img.alt, title: img.closest('figure').querySelector('h3').textContent, world: !!img.closest('#worlds')};
+   return img.dataset.extra ? [item, {...item, src: img.dataset.extra, alt: 'TBS Chupito flying above the lake in Long Range Wilderness'}] : [item];
+ });
+ function show(i) {
+   index = (i + active.length) % active.length;
+   const img = active[index];
+   dialog.classList.toggle("world-gallery", img.world);
+   photo.src = img.src;
+   photo.alt = img.alt;
+   caption.textContent = img.title;
+ }
+ groups.forEach(group => group.forEach((img, i) => {
+   img.tabIndex = 0;
+   img.setAttribute('role', 'button');
+   img.setAttribute('aria-label', 'Enlarge ' + img.closest('figure').querySelector('h3').textContent);
+   const open = () => { previousFocus = img; active = galleryItems(group); show(group.slice(0, i).reduce((n, el) => n + (el.dataset.extra ? 2 : 1), 0)); dialog.showModal(); };
+   img.addEventListener('click', open);
+   img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+ }));
+ dialog.querySelector('.gallery-prev').addEventListener('click', () => show(index - 1));
+ dialog.querySelector('.gallery-next').addEventListener('click', () => show(index + 1));
+ dialog.addEventListener('keydown', e => {
+   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(index + (e.key === 'ArrowLeft' ? -1 : 1)); }
+ });
+ dialog.addEventListener('click', e => {
+   if (e.target === dialog || e.target === photo || e.target.closest('[aria-label="Close image"]')) dialog.close();
+ });
+ dialog.addEventListener('close', () => { if (previousFocus) previousFocus.focus({preventScroll:true}); });
+})();
+</script><script src="news.js?v=20261211-1"></script></body></html>
