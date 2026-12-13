@@ -1,5 +1,6 @@
 // Shared development news, newest first.
 const developmentNews = [
+  ["December 12, 2026 — FPV Horizons free demo released", "The free playable FPV Horizons demo is now available for Windows! Fly the Blue Raven, TBS Chupito, ZOHD Dart 250G and ATOMRC Dolphin in Woodland FPV Park with no flight time limit. Experience analog and digital FPV, GPS-assisted flight modes and F8 line-of-sight flying after launch. Additional aircraft, environments and multiplayer are reserved for the full version. Please calibrate your transmitter before flying and read the included README."],
   ["December 11, 2026", "FPV Horizons has received a major development update, including an upgraded Unity engine, redesigned aircraft and environment selection menus, dedicated graphics and transmitter settings, customizable keyboard and mouse controls, and independent motor and environmental audio controls. Authentic RC motor recordings, improved power-off gliding, third-person camera tracking and crash behavior bring greater realism to flight. Analog and digital FPV reception are now implemented, with ground-pilot line-of-sight flying available in Five Islands and Long Range Wilderness. Sky rendering has been refined across all four existing environments, with additional terrain, forest and water improvements in Long Range Wilderness and Mountain Valley. Aircraft model and texture refinements continue across our fourteen-aircraft fleet. Our official fleet cinematic showcase is now available, alongside a new development update video being published. Work has also begun on Heartland, a fifth environment featuring 225 square miles of agricultural terrain, farm roads and a central grass airstrip. Its initial terrain foundation is complete; flight integration, scenery and testing remain ahead. Development and testing continue toward the planned free playable demo."],
   ["December 8, 2026", "FPV Horizons has received a major simulation update featuring digital FPV reception with progressive image degradation, signal loss and video recovery during GPS Return to Home. Battery consumption, low-voltage motor cutoff, power-off gliding, battery replacement and GPS home positioning have been refined. Adjustable wind strength, aircraft handling and water landing behavior have also received improvements. A new gameplay showcase demonstrates digital reception, GPS navigation and line-of-sight flying over Five Islands. Testing continues across all four environments, with transmitter setup, navigation modes and interface refinements among our priorities ahead of the planned free playable demo."],
   ["December 6, 2026", "The HEEWING F-01 Little Ripper joins the FPV Horizons fleet, bringing the total to fourteen aircraft. The compact flying wing features a custom eagle-and-flame design and realistic white foam finish. Today’s development priorities include refining NAV LOITER and Return to Home behavior, implementing ANGLE mode, expanding adjustable wind settings and continuing menu and interface polish. Testing and refinement continue ahead of the planned free playable demo."],
@@ -30,6 +31,12 @@ const developmentNews = [
     heading.textContent = date;
     const paragraph = document.createElement('p');
     paragraph.textContent = body;
+    if (date === "December 12, 2026 — FPV Horizons free demo released") {
+      const link = document.createElement('a');
+      link.href = 'index.html#demo';
+      link.textContent = 'Download the free demo.';
+      paragraph.append(' ', link);
+    }
     article.append(heading, paragraph);
     return article;
   };
